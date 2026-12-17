@@ -580,8 +580,10 @@
             <div id="adminReportsList"></div>
         </div>
     </div>
+
     <script>
-        const FIREBASE_DB_URL = "https://sira-exams-default-rtdb.firebaseio.com";[span_1](start_span)[span_1](end_span)
+        const FIREBASE_DB_URL = "https://sira-exams-default-rtdb.firebaseio.com";
+        const ADMIN_PASS_SHA256 = "5e1f4e0470b1817b3e68899695a7e29a8f1f5856c540b0e75f988f8aa975f507";
 
         const defaultSchools = [
             "ثانوية لطفي جعفر أمان",
@@ -638,6 +640,14 @@
         let absentStudentsByStage = {};
         let savedReports = JSON.parse(localStorage.getItem('sira_reports_v5') || '[]');
         let isAdminLoggedIn = false;
+
+        async function hashSHA256(text) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(text);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
 
         window.onload = async function () {
             document.getElementById('examDate').valueAsDate = new Date();
@@ -1207,7 +1217,14 @@
 
         async function loginAdmin() {
             const pass = document.getElementById('adminPassword').value;
-            if (pass === '198111') {
+            if (!pass) {
+                showMessage('❌ يرجى إدخال كلمة السر!', 'error');
+                return;
+            }
+
+            const enteredHash = await hashSHA256(pass);
+
+            if (enteredHash === ADMIN_PASS_SHA256) {
                 isAdminLoggedIn = true;
                 document.getElementById('adminPassword').value = '';
                 document.getElementById('adminLoginSection').classList.add('hidden');
