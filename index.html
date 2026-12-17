@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تربية صيرة - متابعة سير الامتحانات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #2563eb;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --border: #cbd5e1;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --accent: #0284c7;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 24px 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: 900;
+        }
+
+        header p {
+            margin: 6px 0 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            opacity: 0.95;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px auto;
+            max-width: 900px;
+            padding: 0 15px;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: white;
+            color: var(--primary);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+            transition: 0.25s;
+        }
+
+        .nav-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 0 auto 45px;
+            padding: 0 15px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: var(--primary);
+            font-size: 1.3rem;
+            border-bottom: 2px solid var(--bg);
+            padding-bottom: 10px;
+            margin-bottom: 18px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        @media (max-width: 800px) {
+            .form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group.span-2 {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 550px) {
+            .form-group.span-2 {
+                grid-column: 1 / -1;
+            }
+        }
+
+        label {
+            font-weight: 700;
+            margin-bottom: 6px;
+            font-size: 0.92rem;
+            color: #334155;
+        }
+
+        select, input, textarea {
+            padding: 10px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.98rem;
+            background: #f8fafc;
+            outline: none;
+        }
+
+        select:focus, input:focus, textarea:focus {
+            border-color: var(--secondary);
+            background: white;
+        }
+
+        .section-subtitle {
+            background: #eff6ff;
+            color: var(--primary);
+            font-weight: 800;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin: 18px 0 12px;
+            border-right: 4px solid var(--secondary);
+        }
+
+        .absent-box {
+            background: #fff1f2;
+            border: 1.5px solid #fecdd3;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .absent-input-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .absent-input-row input {
+            flex: 1;
+            background: white;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-primary { background: var(--secondary); color: white; }
+        .btn-primary:hover { background: var(--primary); }
+        .btn-success { background: var(--success); color: white; width: 100%; margin-top: 18px; padding: 13px; font-size: 1.08rem; }
+        .btn-danger { background: var(--danger); color: white; padding: 5px 10px; font-size: 0.82rem; }
+        .btn-outline { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); }
+
+        .absent-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .absent-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            border: 1px solid #ffe4e6;
+            font-weight: 600;
+        }
+
+        .admin-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            background: #e0f2fe;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .admin-controls select {
+            flex: 1;
+            min-width: 240px;
+            background: white;
+            font-weight: 700;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.86rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            white-space: nowrap;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .badge-absent {
+            background: #fee2e2;
+            color: #991b1b;
+            text-align: right;
+            font-size: 0.82rem;
+            min-width: 140px;
+        }
+
+        .login-box {
+            text-align: center;
+            max-width: 400px;
+            margin: 20px auto;
+        }
+
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-align: center;
+        }
+        .alert-success { background: #dcfce7; color: #166534; }
+        .alert-error { background: #fee2e2; color: #991b1b; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>تربية صيرة</h1>
+        <p>متابعة سير الامتحانات - الفصل الدراسي الأول (2026 - 2027م)</p>
+    </header>
+
+    <div class="nav-tabs">
+        <button class="nav-btn active" onclick="switchTab('entry')">📝 لوحة إدخال البيانات</button>
+        <button class="nav-btn" onclick="switchTab('admin')">🛡️ لوحة الأدمن</button>
+    </div>
+
+    <div class="container">
+        <div id="statusMsg" class="alert hidden"></div>
+
+        <!-- لوحة الإدخال -->
+        <div id="entrySection" class="card">
+            <h2>تقرير سير اختبارات الفصل الدراسي الأول - محافظة عدن</h2>
+            <form id="examForm">
+                <div class="section-subtitle">البيانات الأساسية للاستمارة</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>📍 المديرية:</label>
+                        <input type="text" id="districtInput" value="صيرة" required>
+                    </div>
+
+                    <div class="form-group span-2">
+                        <label>🏫 المدرسة:</label>
+                        <select id="schoolSelect" required></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>📚 المرحلة الدراسية:</label>
+                        <select id="gradeSelect" required onchange="handleGradeChange()">
+                            <option value="">-- اختر المرحلة --</option>
+                            <option value="رابع أساسي">رابع أساسي</option>
+                            <option value="خامس أساسي">خامس أساسي</option>
+                            <option value="سادس أساسي">سادس أساسي</option>
+                            <option value="سابع أساسي">سابع أساسي</option>
+                            <option value="ثامن أساسي">ثامن أساسي</option>
+                            <option value="تاسع أساسي">تاسع أساسي</option>
+                            <option value="أول ثانوي">أول ثانوي</option>
+                            <option value="ثاني ثانوي">ثاني ثانوي</option>
+                            <option value="ثالث ثانوي">ثالث ثانوي</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="trackGroup">
+                        <label>🔬 القسم (للثانوية العامة):</label>
+                        <select id="trackSelect" onchange="updateSubjects()">
+                            <option value="عام">عام (بدون تخصص)</option>
+                            <option value="علمي">علمي</option>
+                            <option value="أدبي">أدبي</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>📖 المادة الدراسية:</label>
+                        <select id="subjectSelect" required>
+                            <option value="">-- اختر المرحلة أولاً --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>📅 التاريخ:</label>
+                        <input type="date" id="examDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>⏱️ عدد فترات الاختبار:</label>
+                        <input type="text" id="periodsCount" value="فترة واحدة">
+                    </div>
+
+                    <div class="form-group">
+                        <label>🕒 الفترة الأولى:</label>
+                        <input type="text" id="periodOne" value="من 8 إلى 10">
+                    </div>
+
+                    <div class="form-group">
+                        <label>🕒 الفترة الثانية:</label>
+                        <input type="text" id="periodTwo" placeholder="من .... إلى ....">
+                    </div>
+
+                    <div class="form-group">
+                        <label>🕒 الفترة الثالثة:</label>
+                        <input type="text" id="periodThree" placeholder="من .... إلى ....">
+                    </div>
+                </div>
+
+                <div class="section-subtitle">الجانب الإحصائي للمتقدمين للاختبارات</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>👥 الإجمالي:</label>
+                        <input type="number" id="totalStudents" min="0" required oninput="calcAbsent()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>✅ الحاضرين:</label>
+                        <input type="number" id="presentStudents" min="0" required oninput="calcAbsent()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>❌ الغائبين:</label>
+                        <input type="number" id="absentStudents" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>🚪 عدد القاعات:</label>
+                        <input type="number" id="hallsCount" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label>🪑 عدد التلاميذ في كل قاعة:</label>
+                        <input type="number" id="studentsPerHall" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label>👁️ عدد الملاحظين في كل قاعة:</label>
+                        <input type="number" id="observersPerHall" min="0">
+                    </div>
+                </div>
+
+                <!-- قسم إضافة أسماء الغائبين -->
+                <div class="absent-box">
+                    <label>🚫 إضافة أسماء الطلاب الغائبين في هذه المرحلة:</label>
+                    <div class="absent-input-row">
+                        <input type="text" id="absentNameInput" placeholder="اكتب اسم الطالب الغائب...">
+                        <button type="button" class="btn btn-primary" onclick="addAbsentName()">➕ إضافة</button>
+                    </div>
+                    <ul id="absentListUI" class="absent-list"></ul>
+                </div>
+
+                <div class="form-group full" style="margin-top: 15px;">
+                    <label>📝 الملاحظات:</label>
+                    <textarea id="notes" rows="2" placeholder="أي ملاحظات حول سير الاختبارات..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success">💾 حفظ البيانات في المتصفح</button>
+            </form>
+        </div>
+
+        <!-- تسجيل دخول الأدمن -->
+        <div id="adminLoginSection" class="card hidden">
+            <div class="login-box">
+                <h2>🔐 دخول لوحة الأدمن</h2>
+                <p>أدخل كلمة السر لعرض بيانات المدارس وحفظ ملف JSON</p>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="password" id="adminPassword" placeholder="كلمة السر" style="text-align: center; font-size: 1.2rem; letter-spacing: 3px;">
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="loginAdmin()">دخول</button>
+            </div>
+        </div>
+
+        <!-- لوحة الأدمن -->
+        <div id="adminDashboardSection" class="card hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
+                <h2 style="margin:0; border:none;">📊 لوحة تحكم الأدمن - تربية صيرة</h2>
+                <button class="btn btn-outline" onclick="logoutAdmin()">تسجيل خروج</button>
+            </div>
+
+            <!-- سهم اختيار المدرسة وأيقونة حفظ المدرسة -->
+            <div class="admin-controls">
+                <label style="margin:0;">🏫 اختر المدرسة لعرض التفاصيل:</label>
+                <select id="adminSchoolFilter" onchange="renderAdminTable()">
+                    <option value="ALL">جميع المدارس</option>
+                </select>
+                <button id="saveSchoolBtn" class="btn btn-success" style="width: auto; margin:0; padding: 10px 16px;" onclick="exportSchoolJSON()">
+                    💾 حفظ المدرسة (JSON)
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>التاريخ</th>
+                            <th>المدرسة</th>
+                            <th>المرحلة</th>
+                            <th>القسم</th>
+                            <th>المادة</th>
+                            <th>الإجمالي</th>
+                            <th>الحاضرين</th>
+                            <th>الغائبين</th>
+                            <th>القاعات</th>
+                            <th>تلاميذ/قاعة</th>
+                            <th>ملاحظين/قاعة</th>
+                            <th>أسماء الغائبين</th>
+                            <th>الملاحظات</th>
+                            <th>إجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const schools = [
+            "ثانوية لطفي جعفر أمان",
+            "ثانوية أبان",
+            "مدرسة بازرعة",
+            "مدرسة باكثير",
+            "مدرسة الغرباني",
+            "مدرسة شمسان",
+            "مدرسة الطويلة"
+        ];
+
+        const subjectsByTrack = {
+            basic: ["القرآن الكريم", "التربية الإسلامية", "اللغة العربية", "اللغة الإنجليزية", "الرياضيات", "العلوم", "الاجتماعيات"],
+            firstSec: ["القرآن الكريم", "التربية الإسلامية", "اللغة العربية", "اللغة الإنجليزية", "الرياضيات", "الأحياء", "الفيزياء", "الكيمياء", "التاريخ", "الجغرافيا", "المجتمع"],
+            scientific: ["القرآن الكريم", "التربية الإسلامية", "اللغة العربية", "اللغة الإنجليزية", "الرياضيات", "الأحياء", "الفيزياء", "الكيمياء"],
+            literary: ["القرآن الكريم", "التربية الإسلامية", "اللغة العربية", "اللغة الإنجليزية", "الرياضيات", "التاريخ", "الجغرافيا", "الفلسفة والمنطق", "علم النفس / المجتمع"]
+        };
+
+        let tempAbsentNames = [];
+        let allRecords = JSON.parse(localStorage.getItem('sira_exams_v2_db') || '[]');
+        let isAdminLoggedIn = false;
+
+        window.onload = function () {
+            document.getElementById('examDate').valueAsDate = new Date();
+            const schoolSelect = document.getElementById('schoolSelect');
+            const adminFilter = document.getElementById('adminSchoolFilter');
+
+            schools.forEach(s => {
+                schoolSelect.innerHTML += `<option value="${s}">${s}</option>`;
+                adminFilter.innerHTML += `<option value="${s}">${s}</option>`;
+            });
+
+            handleGradeChange();
+            updateSaveButtonLabel();
+        };
+
+        function handleGradeChange() {
+            const grade = document.getElementById('gradeSelect').value;
+            const trackSelect = document.getElementById('trackSelect');
+
+            if (grade === 'ثاني ثانوي' || grade === 'ثالث ثانوي') {
+                if (trackSelect.value === 'عام') trackSelect.value = 'علمي';
+            } else {
+                trackSelect.value = 'عام';
+            }
+            updateSubjects();
+        }
+
+        function updateSubjects() {
+            const grade = document.getElementById('gradeSelect').value;
+            const track = document.getElementById('trackSelect').value;
+            const subjectSelect = document.getElementById('subjectSelect');
+            subjectSelect.innerHTML = '<option value="">-- اختر المادة --</option>';
+
+            if (!grade) return;
+
+            let list = subjectsByTrack.basic;
+            if (grade === 'أول ثانوي') {
+                list = subjectsByTrack.firstSec;
+            } else if (grade === 'ثاني ثانوي' || grade === 'ثالث ثانوي') {
+                list = track === 'أدبي' ? subjectsByTrack.literary : subjectsByTrack.scientific;
+            }
+
+            list.forEach(sub => {
+                subjectSelect.innerHTML += `<option value="${sub}">${sub}</option>`;
+            });
+        }
+
+        function calcAbsent() {
+            const total = parseInt(document.getElementById('totalStudents').value);
+            const present = parseInt(document.getElementById('presentStudents').value);
+            if (!isNaN(total) && !isNaN(present) && total >= present) {
+                document.getElementById('absentStudents').value = total - present;
+            }
+        }
+
+        function addAbsentName() {
+            const input = document.getElementById('absentNameInput');
+            const name = input.value.trim();
+            if (!name) return;
+
+            tempAbsentNames.push(name);
+            input.value = '';
+            renderAbsentList();
+        }
+
+        function removeAbsentName(index) {
+            tempAbsentNames.splice(index, 1);
+            renderAbsentList();
+        }
+
+        function renderAbsentList() {
+            const ul = document.getElementById('absentListUI');
+            ul.innerHTML = '';
+            tempAbsentNames.forEach((name, idx) => {
+                ul.innerHTML += `
+                    <li>
+                        <span>${idx + 1}. ${name}</span>
+                        <button type="button" class="btn btn-danger" onclick="removeAbsentName(${idx})">حذف</button>
+                    </li>
+                `;
+            });
+        }
+
+        document.getElementById('examForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const record = {
+                id: Date.now(),
+                district: document.getElementById('districtInput').value.trim(),
+                school: document.getElementById('schoolSelect').value,
+                grade: document.getElementById('gradeSelect').value,
+                track: document.getElementById('trackSelect').value,
+                subject: document.getElementById('subjectSelect').value,
+                date: document.getElementById('examDate').value,
+                periodsCount: document.getElementById('periodsCount').value.trim(),
+                periodOne: document.getElementById('periodOne').value.trim(),
+                periodTwo: document.getElementById('periodTwo').value.trim(),
+                periodThree: document.getElementById('periodThree').value.trim(),
+                total: Number(document.getElementById('totalStudents').value || 0),
+                present: Number(document.getElementById('presentStudents').value || 0),
+                absent: Number(document.getElementById('absentStudents').value || 0),
+                hallsCount: Number(document.getElementById('hallsCount').value || 0),
+                studentsPerHall: Number(document.getElementById('studentsPerHall').value || 0),
+                observersPerHall: Number(document.getElementById('observersPerHall').value || 0),
+                absentNames: [...tempAbsentNames],
+                notes: document.getElementById('notes').value.trim()
+            };
+
+            allRecords.push(record);
+            localStorage.setItem('sira_exams_v2_db', JSON.stringify(allRecords));
+
+            tempAbsentNames = [];
+            renderAbsentList();
+            document.getElementById('totalStudents').value = '';
+            document.getElementById('presentStudents').value = '';
+            document.getElementById('absentStudents').value = '';
+            document.getElementById('notes').value = '';
+
+            showMessage('✅ تم حفظ البيانات في المتصفح بنجاح!', 'success');
+        });
+
+        function switchTab(tab) {
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            if (tab === 'entry') {
+                document.querySelectorAll('.nav-btn')[0].classList.add('active');
+                document.getElementById('entrySection').classList.remove('hidden');
+                document.getElementById('adminLoginSection').classList.add('hidden');
+                document.getElementById('adminDashboardSection').classList.add('hidden');
+            } else {
+                document.querySelectorAll('.nav-btn')[1].classList.add('active');
+                document.getElementById('entrySection').classList.add('hidden');
+                if (isAdminLoggedIn) {
+                    document.getElementById('adminDashboardSection').classList.remove('hidden');
+                    updateSaveButtonLabel();
+                    renderAdminTable();
+                } else {
+                    document.getElementById('adminLoginSection').classList.remove('hidden');
+                }
+            }
+        }
+
+        function loginAdmin() {
+            const pass = document.getElementById('adminPassword').value;
+            if (pass === '198111') {
+                isAdminLoggedIn = true;
+                document.getElementById('adminPassword').value = '';
+                document.getElementById('adminLoginSection').classList.add('hidden');
+                document.getElementById('adminDashboardSection').classList.remove('hidden');
+                updateSaveButtonLabel();
+                renderAdminTable();
+            } else {
+                showMessage('❌ كلمة السر غير صحيحة!', 'error');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            switchTab('entry');
+        }
+
+        function updateSaveButtonLabel() {
+            const selected = document.getElementById('adminSchoolFilter').value;
+            const btn = document.getElementById('saveSchoolBtn');
+            btn.textContent = selected === 'ALL'
+                ? '💾 حفظ جميع المدارس (JSON)'
+                : `💾 حفظ: ${selected} (JSON)`;
+        }
+
+        function renderAdminTable() {
+            updateSaveButtonLabel();
+            const filterSchool = document.getElementById('adminSchoolFilter').value;
+            const tbody = document.getElementById('adminTableBody');
+            tbody.innerHTML = '';
+
+            const filtered = filterSchool === 'ALL'
+                ? allRecords
+                : allRecords.filter(r => r.school === filterSchool);
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="14" style="padding:20px; color:#64748b;">لا توجد بيانات مدخلة مطابقة للاختيار الحالي.</td></tr>`;
+                return;
+            }
+
+            filtered.forEach(r => {
+                const absentText = r.absentNames && r.absentNames.length > 0
+                    ? r.absentNames.join('، ')
+                    : 'لا يوجد';
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${r.date}</td>
+                        <td><strong>${r.school}</strong></td>
+                        <td>${r.grade}</td>
+                        <td>${r.track}</td>
+                        <td>${r.subject}</td>
+                        <td>${r.total}</td>
+                        <td>${r.present}</td>
+                        <td><strong>${r.absent}</strong></td>
+                        <td>${r.hallsCount || '-'}</td>
+                        <td>${r.studentsPerHall || '-'}</td>
+                        <td>${r.observersPerHall || '-'}</td>
+                        <td class="badge-absent">${absentText}</td>
+                        <td>${r.notes || '-'}</td>
+                        <td><button class="btn btn-danger" onclick="deleteRecord(${r.id})">حذف</button></td>
+                    </tr>
+                `;
+            });
+        }
+
+        function deleteRecord(id) {
+            if (!confirm('هل تريد حذف هذا السجل؟')) return;
+            allRecords = allRecords.filter(r => r.id !== id);
+            localStorage.setItem('sira_exams_v2_db', JSON.stringify(allRecords));
+            renderAdminTable();
+        }
+
+        function exportSchoolJSON() {
+            const filterSchool = document.getElementById('adminSchoolFilter').value;
+            const dataToExport = filterSchool === 'ALL'
+                ? allRecords
+                : allRecords.filter(r => r.school === filterSchool);
+
+            if (dataToExport.length === 0) {
+                showMessage('⚠️ لا توجد بيانات لتصديرها!', 'error');
+                return;
+            }
+
+            const safeName = filterSchool === 'ALL'
+                ? 'all_schools'
+                : filterSchool.replace(/\s+/g, '_');
+
+            const fileName = `${safeName}.json`;
+            const blob = new Blob([JSON.stringify(dataToExport, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            a.click();
+            URL.revokeObjectURL(url);
+
+            showMessage(`✅ تم حفظ ملف JSON للمستودع: ${fileName}`, 'success');
+        }
+
+        function showMessage(msg, type) {
+            const el = document.getElementById('statusMsg');
+            el.textContent = msg;
+            el.className = `alert alert-${type}`;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 3500);
+        }
+    </script>
+</body>
+</html>
