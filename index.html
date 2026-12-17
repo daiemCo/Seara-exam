@@ -95,7 +95,6 @@
             display: none !important;
         }
 
-        /* أيقونة اختيار نوع التعليم في البداية */
         .school-type-selector {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -229,7 +228,6 @@
             font-weight: 500;
         }
 
-        /* قسم أسماء الغائبين حسب المرحلة */
         .absent-section {
             margin-top: 20px;
             background: #fff1f2;
@@ -295,11 +293,11 @@
         }
 
         .btn {
-            padding: 12px 18px;
+            padding: 11px 16px;
             border: none;
             border-radius: 10px;
             font-weight: 800;
-            font-size: 1rem;
+            font-size: 0.98rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -336,6 +334,84 @@
             color: white;
             padding: 5px 10px;
             font-size: 0.82rem;
+        }
+
+        .admin-box-panel {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 16px;
+        }
+
+        .add-school-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .add-school-row input {
+            flex: 1;
+            min-width: 220px;
+            font-weight: 700;
+        }
+
+        .totals-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .totals-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .total-box {
+            padding: 14px;
+            border-radius: 12px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+        }
+
+        .total-box label {
+            display: block;
+            font-size: 0.92rem;
+            margin-bottom: 6px;
+        }
+
+        .total-box input {
+            width: 100%;
+            font-size: 1.25rem;
+            font-weight: 900;
+            text-align: center;
+            background: #f1f5f9;
+        }
+
+        .school-sort-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .sort-chip {
+            padding: 7px 14px;
+            border-radius: 20px;
+            border: 1.5px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+
+        .sort-chip.active {
+            background: var(--primary);
+            color: white;
         }
 
         .admin-bar {
@@ -431,16 +507,10 @@
                     <label>الفترة الثانية:</label>
                     <input type="text" id="periodTwo" placeholder="من .... إلى ....">
                 </div>
-
-                <div class="form-group">
-                    <label>الفترة الثالثة:</label>
-                    <input type="text" id="periodThree" placeholder="من .... إلى ....">
-                </div>
             </div>
 
             <div id="dynamicSheetArea"></div>
 
-            <!-- إضافة أسماء الطلاب الغائبين في كل مرحلة -->
             <div class="absent-section">
                 <label style="color: #9f1239; font-size: 1rem;">🚫 إضافة أسماء الطلاب الغائبين حسب المرحلة:</label>
                 <div class="absent-controls">
@@ -474,11 +544,33 @@
                 <button type="button" class="btn" style="background: #e2e8f0; color: #0f172a;" onclick="logoutAdmin()">تسجيل خروج</button>
             </div>
 
+            <!-- إضافة مدرسة جديدة + إجمالي الحضور والغياب في كل المدارس -->
+            <div class="admin-box-panel">
+                <label style="color: var(--primary); font-size: 0.98rem;">➕ إضافة مدرسة جديدة إلى القائمة:</label>
+                <div class="add-school-row">
+                    <input type="text" id="newSchoolInput" placeholder="اكتب اسم المدرسة الجديدة...">
+                    <button type="button" class="btn btn-primary" onclick="addNewSchool()">➕ إضافة مدرسة</button>
+                </div>
+
+                <div class="totals-grid">
+                    <div class="total-box" style="border-color: #16a34a;">
+                        <label style="color: #15803d;">✅ إجمالي الحضور في كل المدارس:</label>
+                        <input type="text" id="totalPresentAllSchools" readonly value="0">
+                    </div>
+                    <div class="total-box" style="border-color: #dc2626;">
+                        <label style="color: #b91c1c;">❌ إجمالي الغياب في كل المدارس:</label>
+                        <input type="text" id="totalAbsentAllSchools" readonly value="0">
+                    </div>
+                </div>
+            </div>
+
+            <!-- أيقونات فرز كل مدرسة عن الأخرى -->
+            <label style="display: block; margin-bottom: 6px; color: var(--primary);">🗂️ فرز وعزل كل مدرسة عن الأخرى:</label>
+            <div id="schoolSortChips" class="school-sort-chips"></div>
+
             <div class="admin-bar">
-                <label style="margin: 0;">🏫 اختر المدرسة لعرض التفاصيل:</label>
-                <select id="adminSchoolFilter" onchange="renderAdminReports()">
-                    <option value="ALL">جميع المدارس</option>
-                </select>
+                <label style="margin: 0;">🏫 المدرسة المحددة:</label>
+                <select id="adminSchoolFilter" onchange="syncSchoolFilter(this.value)"></select>
                 <button type="button" id="adminSaveJsonBtn" class="btn btn-json" onclick="exportSchoolJSON()">
                     💾 حفظ المدرسة (JSON)
                 </button>
@@ -490,9 +582,8 @@
             <div id="adminReportsList"></div>
         </div>
     </div>
-
     <script>
-        const schools = [
+        const defaultSchools = [
             "ثانوية لطفي جعفر أمان",
             "ثانوية أبان",
             "مدرسة بازرعة",
@@ -542,25 +633,78 @@
             "علم النفس / المجتمع"
         ];
 
+        let schools = JSON.parse(localStorage.getItem('sira_schools_list') || 'null') || [...defaultSchools];
         let currentSchoolType = 'basic';
         let absentStudentsByStage = {};
-        let savedReports = JSON.parse(localStorage.getItem('sira_reports_v3') || '[]');
+        let savedReports = JSON.parse(localStorage.getItem('sira_reports_v4') || '[]');
         let isAdminLoggedIn = false;
 
         window.onload = function () {
             document.getElementById('examDate').valueAsDate = new Date();
+            refreshSchoolDropdowns();
+            selectSchoolType('basic');
+            updateJsonBtnLabel();
+        };
 
+        function refreshSchoolDropdowns(selectedAdminVal = null) {
             const schoolSelect = document.getElementById('schoolSelect');
             const adminFilter = document.getElementById('adminSchoolFilter');
+            const currentVal = selectedAdminVal !== null ? selectedAdminVal : (adminFilter.value || schools[0] || '');
+
+            schoolSelect.innerHTML = '';
+            adminFilter.innerHTML = '';
 
             schools.forEach(s => {
                 schoolSelect.innerHTML += `<option value="${s}">${s}</option>`;
                 adminFilter.innerHTML += `<option value="${s}">${s}</option>`;
             });
 
-            selectSchoolType('basic');
+            if (currentVal && schools.includes(currentVal)) {
+                adminFilter.value = currentVal;
+            } else if (schools.length > 0) {
+                adminFilter.value = schools[0];
+            }
+
+            renderSchoolSortChips();
+        }
+
+        function addNewSchool() {
+            const inp = document.getElementById('newSchoolInput');
+            const name = inp.value.trim();
+            if (!name) {
+                showMessage('⚠️ اكتب اسم المدرسة أولاً!', 'error');
+                return;
+            }
+            if (schools.includes(name)) {
+                showMessage('⚠️ هذه المدرسة موجودة مسبقاً!', 'error');
+                return;
+            }
+
+            schools.push(name);
+            localStorage.setItem('sira_schools_list', JSON.stringify(schools));
+            inp.value = '';
+            refreshSchoolDropdowns(name);
+            renderAdminReports();
+            showMessage(`✅ تم إضافة مدرسة "${name}" بنجاح!`, 'success');
+        }
+
+        function renderSchoolSortChips() {
+            const chipsWrap = document.getElementById('schoolSortChips');
+            const selectedSchool = document.getElementById('adminSchoolFilter').value;
+
+            chipsWrap.innerHTML = schools.map(s => `
+                <button type="button" class="sort-chip ${s === selectedSchool ? 'active' : ''}" onclick="syncSchoolFilter('${s.replace(/'/g, "\\'")}')">
+                    🏫 ${s}
+                </button>
+            `).join('');
+        }
+
+        function syncSchoolFilter(schoolName) {
+            document.getElementById('adminSchoolFilter').value = schoolName;
+            renderSchoolSortChips();
             updateJsonBtnLabel();
-        };
+            renderAdminReports();
+        }
 
         function selectSchoolType(type) {
             currentSchoolType = type;
@@ -586,7 +730,7 @@
 
             if (currentSchoolType === 'basic') {
                 let rowsHtml = '';
-                basicGrades.forEach((grade, idx) => {
+                basicGrades.forEach(grade => {
                     rowsHtml += `
                         <tr data-grade="${grade}" data-type="basic">
                             <td class="stage-cell">${grade}</td>
@@ -776,7 +920,6 @@
                 periodsCount: document.getElementById('periodsCount').value.trim(),
                 periodOne: document.getElementById('periodOne').value.trim(),
                 periodTwo: document.getElementById('periodTwo').value.trim(),
-                periodThree: document.getElementById('periodThree').value.trim(),
                 rows: rows,
                 absentStudents: JSON.parse(JSON.stringify(absentStudentsByStage))
             };
@@ -785,12 +928,32 @@
         function saveCurrentReport() {
             const report = collectCurrentReportData();
             savedReports.push(report);
-            localStorage.setItem('sira_reports_v3', JSON.stringify(savedReports));
+            localStorage.setItem('sira_reports_v4', JSON.stringify(savedReports));
 
             absentStudentsByStage = {};
             renderAbsentTags();
             renderGradeRows();
             showMessage('✅ تم الحفظ بنجاح في المتصفح!', 'success');
+        }
+
+        function calculateAllSchoolsTotals() {
+            let totalPresent = 0;
+            let totalAbsent = 0;
+
+            savedReports.forEach(rep => {
+                (rep.rows || []).forEach(r => {
+                    if (r.type === 'basic') {
+                        totalPresent += Number(r.present || 0);
+                        totalAbsent += Number(r.absent || 0);
+                    } else {
+                        totalPresent += Number(r.presentSci || 0) + Number(r.presentLit || 0);
+                        totalAbsent += Number(r.absentSci || 0) + Number(r.absentLit || 0);
+                    }
+                });
+            });
+
+            document.getElementById('totalPresentAllSchools').value = totalPresent;
+            document.getElementById('totalAbsentAllSchools').value = totalAbsent;
         }
 
         function buildWordHtml(report) {
@@ -910,8 +1073,7 @@
                         <tr>
                             <td><b>عدد فترات الاختبار:</b> ${report.periodsCount || 'فترة واحدة'}</td>
                             <td><b>الفترة الأولى:</b> ${report.periodOne || 'من .... إلى ....'}</td>
-                            <td><b>الفترة الثانية:</b> ${report.periodTwo || 'من .... إلى ....'}</td>
-                            <td><b>الفترة الثالثة:</b> ${report.periodThree || 'من .... إلى ....'}</td>
+                            <td colspan="2"><b>الفترة الثانية:</b> ${report.periodTwo || 'من .... إلى ....'}</td>
                         </tr>
                     </table>
                     <table class="data-table">
@@ -931,9 +1093,7 @@
                 reportToDownload = collectCurrentReportData();
             } else {
                 const selectedSchool = document.getElementById('adminSchoolFilter').value;
-                const matches = selectedSchool === 'ALL'
-                    ? savedReports
-                    : savedReports.filter(r => r.school === selectedSchool);
+                const matches = savedReports.filter(r => r.school === selectedSchool);
 
                 if (matches.length === 0) {
                     showMessage('⚠️ لا توجد تقارير محفوظة لهذه المدرسة لتحميلها في وورد!', 'error');
@@ -966,6 +1126,8 @@
                 document.getElementById('entrySection').classList.add('hidden');
                 if (isAdminLoggedIn) {
                     document.getElementById('adminDashboardSection').classList.remove('hidden');
+                    calculateAllSchoolsTotals();
+                    renderSchoolSortChips();
                     updateJsonBtnLabel();
                     renderAdminReports();
                 } else {
@@ -981,6 +1143,8 @@
                 document.getElementById('adminPassword').value = '';
                 document.getElementById('adminLoginSection').classList.add('hidden');
                 document.getElementById('adminDashboardSection').classList.remove('hidden');
+                calculateAllSchoolsTotals();
+                renderSchoolSortChips();
                 updateJsonBtnLabel();
                 renderAdminReports();
             } else {
@@ -996,22 +1160,19 @@
         function updateJsonBtnLabel() {
             const selected = document.getElementById('adminSchoolFilter').value;
             const btn = document.getElementById('adminSaveJsonBtn');
-            btn.textContent = selected === 'ALL'
-                ? '💾 حفظ جميع المدارس (JSON)'
-                : `💾 حفظ: ${selected} (JSON)`;
+            btn.textContent = `💾 حفظ: ${selected} (JSON)`;
         }
 
         function renderAdminReports() {
+            calculateAllSchoolsTotals();
             updateJsonBtnLabel();
             const filterSchool = document.getElementById('adminSchoolFilter').value;
             const container = document.getElementById('adminReportsList');
 
-            const filtered = filterSchool === 'ALL'
-                ? savedReports
-                : savedReports.filter(r => r.school === filterSchool);
+            const filtered = savedReports.filter(r => r.school === filterSchool);
 
             if (filtered.length === 0) {
-                container.innerHTML = `<p style="text-align:center; color:#64748b; padding:20px;">لا توجد بيانات محفوظة لهذه المدرسة حتى الآن.</p>`;
+                container.innerHTML = `<p style="text-align:center; color:#64748b; padding:20px;">لا توجد بيانات محفوظة لمدرسة "${filterSchool}" حتى الآن.</p>`;
                 return;
             }
 
@@ -1045,25 +1206,21 @@
         function deleteReport(id) {
             if (!confirm('هل تريد حذف هذا التقرير؟')) return;
             savedReports = savedReports.filter(r => r.id !== id);
-            localStorage.setItem('sira_reports_v3', JSON.stringify(savedReports));
+            localStorage.setItem('sira_reports_v4', JSON.stringify(savedReports));
             renderAdminReports();
         }
 
         function exportSchoolJSON() {
             const filterSchool = document.getElementById('adminSchoolFilter').value;
-            const dataToExport = filterSchool === 'ALL'
-                ? savedReports
-                : savedReports.filter(r => r.school === filterSchool);
+            const dataToExport = savedReports.filter(r => r.school === filterSchool);
 
             if (dataToExport.length === 0) {
-                showMessage('⚠️ لا توجد بيانات لتصديرها!', 'error');
+                showMessage('⚠️ لا توجد بيانات لتصديرها لهذه المدرسة!', 'error');
                 return;
             }
 
-            const fileName = filterSchool === 'ALL'
-                ? 'all_schools.json'
-                : `${filterSchool.replace(/\s+/g, '_')}.json`;
-
+            const safeName = filterSchool.replace(/\s+/g, '_');
+            const fileName = `${safeName}.json`;
             const blob = new Blob([JSON.stringify(dataToExport, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
