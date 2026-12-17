@@ -12,10 +12,10 @@
             --bg: #f1f5f9;
             --card: #ffffff;
             --text: #0f172a;
-            --border: #cbd5e1;
-            --success: #16a34a;
+            --border: #94a3b8;
+            --success: #15803d;
             --danger: #dc2626;
-            --accent: #0284c7;
+            --word: #1d4ed8;
         }
 
         * {
@@ -26,7 +26,7 @@
         body {
             margin: 0;
             padding: 0;
-            background-color: var(--bg);
+            background: var(--bg);
             color: var(--text);
         }
 
@@ -34,7 +34,7 @@
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: white;
             text-align: center;
-            padding: 24px 15px;
+            padding: 22px 15px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
 
@@ -45,18 +45,17 @@
         }
 
         header p {
-            margin: 6px 0 0;
-            font-size: 1.1rem;
-            font-weight: 600;
-            opacity: 0.95;
+            margin: 4px 0 0;
+            font-size: 1.08rem;
+            font-weight: 700;
         }
 
         .nav-tabs {
             display: flex;
             justify-content: center;
             gap: 10px;
-            margin: 20px auto;
             max-width: 900px;
+            margin: 18px auto;
             padding: 0 15px;
         }
 
@@ -68,10 +67,9 @@
             background: white;
             color: var(--primary);
             font-size: 1rem;
-            font-weight: 700;
+            font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
-            transition: 0.25s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
         }
 
         .nav-btn.active {
@@ -80,15 +78,15 @@
         }
 
         .container {
-            max-width: 1050px;
+            max-width: 1200px;
             margin: 0 auto 45px;
-            padding: 0 15px;
+            padding: 0 12px;
         }
 
         .card {
             background: var(--card);
             border-radius: 14px;
-            padding: 22px;
+            padding: 20px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.06);
             margin-bottom: 20px;
         }
@@ -97,29 +95,55 @@
             display: none !important;
         }
 
-        h2 {
-            margin-top: 0;
+        /* أيقونة اختيار نوع التعليم في البداية */
+        .school-type-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .school-type-selector {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .type-card-btn {
+            padding: 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            background: #f8fafc;
+            color: var(--text);
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .type-card-btn.selected {
+            background: #eff6ff;
+            border-color: var(--secondary);
             color: var(--primary);
-            font-size: 1.3rem;
-            border-bottom: 2px solid var(--bg);
-            padding-bottom: 10px;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
             margin-bottom: 18px;
         }
 
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-        }
-
-        @media (max-width: 800px) {
-            .form-grid {
-                grid-template-columns: 1fr 1fr;
+        @media (max-width: 900px) {
+            .meta-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
         @media (max-width: 550px) {
-            .form-grid {
+            .meta-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -129,175 +153,216 @@
             flex-direction: column;
         }
 
-        .form-group.full {
-            grid-column: 1 / -1;
-        }
-
-        .form-group.span-2 {
-            grid-column: span 2;
-        }
-
-        @media (max-width: 550px) {
-            .form-group.span-2 {
-                grid-column: 1 / -1;
-            }
-        }
-
         label {
             font-weight: 700;
-            margin-bottom: 6px;
-            font-size: 0.92rem;
-            color: #334155;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            color: #1e293b;
         }
 
         select, input, textarea {
-            padding: 10px 12px;
+            padding: 9px 10px;
             border: 1.5px solid var(--border);
             border-radius: 8px;
-            font-size: 0.98rem;
-            background: #f8fafc;
+            font-size: 0.95rem;
+            background: #ffffff;
             outline: none;
         }
 
         select:focus, input:focus, textarea:focus {
             border-color: var(--secondary);
-            background: white;
         }
 
-        .section-subtitle {
-            background: #eff6ff;
-            color: var(--primary);
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        table.sheet-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+            font-size: 0.9rem;
+        }
+
+        table.sheet-table th, table.sheet-table td {
+            border: 1px solid var(--border);
+            padding: 7px 6px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        table.sheet-table th {
+            background: #e2e8f0;
+            color: #0f172a;
             font-weight: 800;
-            padding: 8px 12px;
-            border-radius: 8px;
-            margin: 18px 0 12px;
-            border-right: 4px solid var(--secondary);
         }
 
-        .absent-box {
+        table.sheet-table td.stage-cell {
+            font-weight: 800;
+            background: #f8fafc;
+            white-space: nowrap;
+            width: 120px;
+        }
+
+        table.sheet-table input.cell-input {
+            width: 100%;
+            min-width: 58px;
+            padding: 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 700;
+            background: #fff;
+        }
+
+        table.sheet-table input.cell-input:focus {
+            border-color: var(--secondary);
+            background: #eff6ff;
+        }
+
+        table.sheet-table input.note-input {
+            min-width: 130px;
+            text-align: right;
+            font-weight: 500;
+        }
+
+        /* قسم أسماء الغائبين حسب المرحلة */
+        .absent-section {
+            margin-top: 20px;
             background: #fff1f2;
             border: 1.5px solid #fecdd3;
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 15px;
-            margin-top: 15px;
         }
 
-        .absent-input-row {
+        .absent-controls {
             display: flex;
+            flex-wrap: wrap;
             gap: 8px;
             margin-bottom: 10px;
         }
 
-        .absent-input-row input {
-            flex: 1;
+        .absent-controls select {
+            min-width: 180px;
             background: white;
+            font-weight: 700;
+        }
+
+        .absent-controls input {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+        }
+
+        .absent-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .absent-tag {
+            background: white;
+            border: 1px solid #fda4af;
+            color: #9f1239;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .absent-tag button {
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 2px 6px;
+            cursor: pointer;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .actions-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
         }
 
         .btn {
-            padding: 10px 16px;
+            padding: 12px 18px;
             border: none;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 0.98rem;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 1rem;
             cursor: pointer;
-            transition: 0.2s;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 8px;
         }
 
-        .btn-primary { background: var(--secondary); color: white; }
-        .btn-primary:hover { background: var(--primary); }
-        .btn-success { background: var(--success); color: white; width: 100%; margin-top: 18px; padding: 13px; font-size: 1.08rem; }
-        .btn-danger { background: var(--danger); color: white; padding: 5px 10px; font-size: 0.82rem; }
-        .btn-outline { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); }
-
-        .absent-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
+        .btn-save {
+            background: var(--success);
+            color: white;
+            flex: 1;
+            min-width: 220px;
         }
 
-        .absent-list li {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: white;
-            padding: 8px 12px;
-            border-radius: 6px;
-            margin-bottom: 6px;
-            border: 1px solid #ffe4e6;
-            font-weight: 600;
+        .btn-word {
+            background: var(--word);
+            color: white;
+            flex: 1;
+            min-width: 220px;
         }
 
-        .admin-controls {
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-json {
+            background: #0f766e;
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+            padding: 5px 10px;
+            font-size: 0.82rem;
+        }
+
+        .admin-bar {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
             align-items: center;
-            justify-content: space-between;
             background: #e0f2fe;
-            padding: 15px;
+            padding: 14px;
             border-radius: 10px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
-        .admin-controls select {
+        .admin-bar select {
             flex: 1;
-            min-width: 240px;
-            background: white;
+            min-width: 220px;
             font-weight: 700;
-        }
-
-        .table-responsive {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-            font-size: 0.86rem;
-        }
-
-        th, td {
-            border: 1px solid var(--border);
-            padding: 8px;
-            text-align: center;
-        }
-
-        th {
-            background: var(--primary);
-            color: white;
-            white-space: nowrap;
-        }
-
-        tr:nth-child(even) {
-            background: #f8fafc;
-        }
-
-        .badge-absent {
-            background: #fee2e2;
-            color: #991b1b;
-            text-align: right;
-            font-size: 0.82rem;
-            min-width: 140px;
-        }
-
-        .login-box {
-            text-align: center;
-            max-width: 400px;
-            margin: 20px auto;
         }
 
         .alert {
             padding: 12px;
-            border-radius: 8px;
+            border-radius: 10px;
             margin-bottom: 15px;
-            font-weight: 700;
+            font-weight: 800;
             text-align: center;
         }
+
         .alert-success { background: #dcfce7; color: #166534; }
         .alert-error { background: #fee2e2; color: #991b1b; }
     </style>
@@ -319,183 +384,110 @@
 
         <!-- لوحة الإدخال -->
         <div id="entrySection" class="card">
-            <h2>تقرير سير اختبارات الفصل الدراسي الأول - محافظة عدن</h2>
-            <form id="examForm">
-                <div class="section-subtitle">البيانات الأساسية للاستمارة</div>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>📍 المديرية:</label>
-                        <input type="text" id="districtInput" value="صيرة" required>
-                    </div>
+            <label style="font-size: 1.05rem; color: var(--primary); display: block; margin-bottom: 8px;">
+                1. اختر نوع المدرسة في البداية:
+            </label>
+            <div class="school-type-selector">
+                <button type="button" id="btnBasicType" class="type-card-btn selected" onclick="selectSchoolType('basic')">
+                    🏫 تعليم أساسي (رابع - تاسع)
+                </button>
+                <button type="button" id="btnSecondaryType" class="type-card-btn" onclick="selectSchoolType('secondary')">
+                    🎓 ثانوية (أول - ثاني - ثالث ثانوي)
+                </button>
+            </div>
 
-                    <div class="form-group span-2">
-                        <label>🏫 المدرسة:</label>
-                        <select id="schoolSelect" required></select>
-                    </div>
-
-                    <div class="form-group">
-                        <label>📚 المرحلة الدراسية:</label>
-                        <select id="gradeSelect" required onchange="handleGradeChange()">
-                            <option value="">-- اختر المرحلة --</option>
-                            <option value="رابع أساسي">رابع أساسي</option>
-                            <option value="خامس أساسي">خامس أساسي</option>
-                            <option value="سادس أساسي">سادس أساسي</option>
-                            <option value="سابع أساسي">سابع أساسي</option>
-                            <option value="ثامن أساسي">ثامن أساسي</option>
-                            <option value="تاسع أساسي">تاسع أساسي</option>
-                            <option value="أول ثانوي">أول ثانوي</option>
-                            <option value="ثاني ثانوي">ثاني ثانوي</option>
-                            <option value="ثالث ثانوي">ثالث ثانوي</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group" id="trackGroup">
-                        <label>🔬 القسم (للثانوية العامة):</label>
-                        <select id="trackSelect" onchange="updateSubjects()">
-                            <option value="عام">عام (بدون تخصص)</option>
-                            <option value="علمي">علمي</option>
-                            <option value="أدبي">أدبي</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label>📖 المادة الدراسية:</label>
-                        <select id="subjectSelect" required>
-                            <option value="">-- اختر المرحلة أولاً --</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label>📅 التاريخ:</label>
-                        <input type="date" id="examDate" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label>⏱️ عدد فترات الاختبار:</label>
-                        <input type="text" id="periodsCount" value="فترة واحدة">
-                    </div>
-
-                    <div class="form-group">
-                        <label>🕒 الفترة الأولى:</label>
-                        <input type="text" id="periodOne" value="من 8 إلى 10">
-                    </div>
-
-                    <div class="form-group">
-                        <label>🕒 الفترة الثانية:</label>
-                        <input type="text" id="periodTwo" placeholder="من .... إلى ....">
-                    </div>
-
-                    <div class="form-group">
-                        <label>🕒 الفترة الثالثة:</label>
-                        <input type="text" id="periodThree" placeholder="من .... إلى ....">
-                    </div>
+            <div class="meta-grid">
+                <div class="form-group">
+                    <label>المديرية:</label>
+                    <input type="text" id="districtInput" value="صيرة">
                 </div>
 
-                <div class="section-subtitle">الجانب الإحصائي للمتقدمين للاختبارات</div>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>👥 الإجمالي:</label>
-                        <input type="number" id="totalStudents" min="0" required oninput="calcAbsent()">
-                    </div>
-
-                    <div class="form-group">
-                        <label>✅ الحاضرين:</label>
-                        <input type="number" id="presentStudents" min="0" required oninput="calcAbsent()">
-                    </div>
-
-                    <div class="form-group">
-                        <label>❌ الغائبين:</label>
-                        <input type="number" id="absentStudents" min="0" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label>🚪 عدد القاعات:</label>
-                        <input type="number" id="hallsCount" min="0">
-                    </div>
-
-                    <div class="form-group">
-                        <label>🪑 عدد التلاميذ في كل قاعة:</label>
-                        <input type="number" id="studentsPerHall" min="0">
-                    </div>
-
-                    <div class="form-group">
-                        <label>👁️ عدد الملاحظين في كل قاعة:</label>
-                        <input type="number" id="observersPerHall" min="0">
-                    </div>
+                <div class="form-group">
+                    <label>المدرسة:</label>
+                    <select id="schoolSelect"></select>
                 </div>
 
-                <!-- قسم إضافة أسماء الغائبين -->
-                <div class="absent-box">
-                    <label>🚫 إضافة أسماء الطلاب الغائبين في هذه المرحلة:</label>
-                    <div class="absent-input-row">
-                        <input type="text" id="absentNameInput" placeholder="اكتب اسم الطالب الغائب...">
-                        <button type="button" class="btn btn-primary" onclick="addAbsentName()">➕ إضافة</button>
-                    </div>
-                    <ul id="absentListUI" class="absent-list"></ul>
+                <div class="form-group">
+                    <label>المادة الدراسية:</label>
+                    <select id="subjectSelect"></select>
                 </div>
 
-                <div class="form-group full" style="margin-top: 15px;">
-                    <label>📝 الملاحظات:</label>
-                    <textarea id="notes" rows="2" placeholder="أي ملاحظات حول سير الاختبارات..."></textarea>
+                <div class="form-group">
+                    <label>التاريخ:</label>
+                    <input type="date" id="examDate">
                 </div>
 
-                <button type="submit" class="btn btn-success">💾 حفظ البيانات في المتصفح</button>
-            </form>
+                <div class="form-group">
+                    <label>عدد فترات الاختبار:</label>
+                    <input type="text" id="periodsCount" value="فترة واحدة">
+                </div>
+
+                <div class="form-group">
+                    <label>الفترة الأولى:</label>
+                    <input type="text" id="periodOne" value="من 8 إلى 10">
+                </div>
+
+                <div class="form-group">
+                    <label>الفترة الثانية:</label>
+                    <input type="text" id="periodTwo" placeholder="من .... إلى ....">
+                </div>
+
+                <div class="form-group">
+                    <label>الفترة الثالثة:</label>
+                    <input type="text" id="periodThree" placeholder="من .... إلى ....">
+                </div>
+            </div>
+
+            <div id="dynamicSheetArea"></div>
+
+            <!-- إضافة أسماء الطلاب الغائبين في كل مرحلة -->
+            <div class="absent-section">
+                <label style="color: #9f1239; font-size: 1rem;">🚫 إضافة أسماء الطلاب الغائبين حسب المرحلة:</label>
+                <div class="absent-controls">
+                    <select id="absentStageSelect"></select>
+                    <input type="text" id="absentStudentName" placeholder="اكتب اسم الطالب الغائب...">
+                    <button type="button" class="btn btn-primary" onclick="addAbsentStudent()">➕ إضافة غائب</button>
+                </div>
+                <div id="absentTagsContainer" class="absent-tags"></div>
+            </div>
+
+            <div class="actions-bar">
+                <button type="button" class="btn btn-save" onclick="saveCurrentReport()">✅ تم الحفظ</button>
+                <button type="button" class="btn btn-word" onclick="downloadWordReport('current')">📄 تحميل في وورد (Word)</button>
+            </div>
         </div>
 
         <!-- تسجيل دخول الأدمن -->
         <div id="adminLoginSection" class="card hidden">
-            <div class="login-box">
-                <h2>🔐 دخول لوحة الأدمن</h2>
-                <p>أدخل كلمة السر لعرض بيانات المدارس وحفظ ملف JSON</p>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <input type="password" id="adminPassword" placeholder="كلمة السر" style="text-align: center; font-size: 1.2rem; letter-spacing: 3px;">
-                </div>
-                <button class="btn btn-primary" style="width: 100%;" onclick="loginAdmin()">دخول</button>
+            <div style="max-width: 380px; margin: 15px auto; text-align: center;">
+                <h2 style="color: var(--primary); margin-top: 0;">🔐 دخول لوحة الأدمن</h2>
+                <p>أدخل كلمة السر لعرض بيانات المدارس وحفظ ملف JSON أو وورد</p>
+                <input type="password" id="adminPassword" placeholder="كلمة السر" style="width: 100%; text-align: center; font-size: 1.2rem; letter-spacing: 3px; margin-bottom: 12px;">
+                <button type="button" class="btn btn-primary" style="width: 100%;" onclick="loginAdmin()">دخول</button>
             </div>
         </div>
 
         <!-- لوحة الأدمن -->
         <div id="adminDashboardSection" class="card hidden">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
-                <h2 style="margin:0; border:none;">📊 لوحة تحكم الأدمن - تربية صيرة</h2>
-                <button class="btn btn-outline" onclick="logoutAdmin()">تسجيل خروج</button>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+                <h2 style="margin: 0; color: var(--primary);">📊 لوحة تحكم الأدمن - تربية صيرة</h2>
+                <button type="button" class="btn" style="background: #e2e8f0; color: #0f172a;" onclick="logoutAdmin()">تسجيل خروج</button>
             </div>
 
-            <!-- سهم اختيار المدرسة وأيقونة حفظ المدرسة -->
-            <div class="admin-controls">
-                <label style="margin:0;">🏫 اختر المدرسة لعرض التفاصيل:</label>
-                <select id="adminSchoolFilter" onchange="renderAdminTable()">
+            <div class="admin-bar">
+                <label style="margin: 0;">🏫 اختر المدرسة لعرض التفاصيل:</label>
+                <select id="adminSchoolFilter" onchange="renderAdminReports()">
                     <option value="ALL">جميع المدارس</option>
                 </select>
-                <button id="saveSchoolBtn" class="btn btn-success" style="width: auto; margin:0; padding: 10px 16px;" onclick="exportSchoolJSON()">
+                <button type="button" id="adminSaveJsonBtn" class="btn btn-json" onclick="exportSchoolJSON()">
                     💾 حفظ المدرسة (JSON)
+                </button>
+                <button type="button" class="btn btn-word" style="flex: 0 0 auto; min-width: auto;" onclick="downloadWordReport('admin')">
+                    📄 تحميل وورد (Word)
                 </button>
             </div>
 
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>التاريخ</th>
-                            <th>المدرسة</th>
-                            <th>المرحلة</th>
-                            <th>القسم</th>
-                            <th>المادة</th>
-                            <th>الإجمالي</th>
-                            <th>الحاضرين</th>
-                            <th>الغائبين</th>
-                            <th>القاعات</th>
-                            <th>تلاميذ/قاعة</th>
-                            <th>ملاحظين/قاعة</th>
-                            <th>أسماء الغائبين</th>
-                            <th>الملاحظات</th>
-                            <th>إجراء</th>
-                        </tr>
-                    </thead>
-                    <tbody id="adminTableBody"></tbody>
-                </table>
-            </div>
+            <div id="adminReportsList"></div>
         </div>
     </div>
 
@@ -510,19 +502,54 @@
             "مدرسة الطويلة"
         ];
 
-        const subjectsByTrack = {
-            basic: ["القرآن الكريم", "التربية الإسلامية", "اللغة العربية", "اللغة الإنجليزية", "الرياضيات", "العلوم", "الاجتماعيات"],
-            firstSec: ["القرآن الكريم", "التربية الإسلامية", "اللغة العربية", "اللغة الإنجليزية", "الرياضيات", "الأحياء", "الفيزياء", "الكيمياء", "التاريخ", "الجغرافيا", "المجتمع"],
-            scientific: ["القرآن الكريم", "التربية الإسلامية", "اللغة العربية", "اللغة الإنجليزية", "الرياضيات", "الأحياء", "الفيزياء", "الكيمياء"],
-            literary: ["القرآن الكريم", "التربية الإسلامية", "اللغة العربية", "اللغة الإنجليزية", "الرياضيات", "التاريخ", "الجغرافيا", "الفلسفة والمنطق", "علم النفس / المجتمع"]
-        };
+        const basicGrades = [
+            "رابع أساسي",
+            "خامس أساسي",
+            "سادس أساسي",
+            "سابع أساسي",
+            "ثامن أساسي",
+            "تاسع أساسي"
+        ];
 
-        let tempAbsentNames = [];
-        let allRecords = JSON.parse(localStorage.getItem('sira_exams_v2_db') || '[]');
+        const secondaryGrades = [
+            "أول ثانوي",
+            "ثاني ثانوي",
+            "ثالث ثانوي"
+        ];
+
+        const basicSubjects = [
+            "القرآن الكريم",
+            "التربية الإسلامية",
+            "اللغة العربية",
+            "اللغة الإنجليزية",
+            "الرياضيات",
+            "العلوم",
+            "الاجتماعيات"
+        ];
+
+        const secondarySubjects = [
+            "القرآن الكريم",
+            "التربية الإسلامية",
+            "اللغة العربية",
+            "اللغة الإنجليزية",
+            "الرياضيات",
+            "الأحياء",
+            "الفيزياء",
+            "الكيمياء",
+            "التاريخ",
+            "الجغرافيا",
+            "الفلسفة والمنطق",
+            "علم النفس / المجتمع"
+        ];
+
+        let currentSchoolType = 'basic';
+        let absentStudentsByStage = {};
+        let savedReports = JSON.parse(localStorage.getItem('sira_reports_v3') || '[]');
         let isAdminLoggedIn = false;
 
         window.onload = function () {
             document.getElementById('examDate').valueAsDate = new Date();
+
             const schoolSelect = document.getElementById('schoolSelect');
             const adminFilter = document.getElementById('adminSchoolFilter');
 
@@ -531,115 +558,401 @@
                 adminFilter.innerHTML += `<option value="${s}">${s}</option>`;
             });
 
-            handleGradeChange();
-            updateSaveButtonLabel();
+            selectSchoolType('basic');
+            updateJsonBtnLabel();
         };
 
-        function handleGradeChange() {
-            const grade = document.getElementById('gradeSelect').value;
-            const trackSelect = document.getElementById('trackSelect');
+        function selectSchoolType(type) {
+            currentSchoolType = type;
+            document.getElementById('btnBasicType').classList.toggle('selected', type === 'basic');
+            document.getElementById('btnSecondaryType').classList.toggle('selected', type === 'secondary');
 
-            if (grade === 'ثاني ثانوي' || grade === 'ثالث ثانوي') {
-                if (trackSelect.value === 'عام') trackSelect.value = 'علمي';
-            } else {
-                trackSelect.value = 'عام';
-            }
-            updateSubjects();
+            populateSubjectsDropdown();
+            renderGradeRows();
+            populateAbsentStageDropdown();
         }
 
-        function updateSubjects() {
-            const grade = document.getElementById('gradeSelect').value;
-            const track = document.getElementById('trackSelect').value;
+        function populateSubjectsDropdown() {
             const subjectSelect = document.getElementById('subjectSelect');
-            subjectSelect.innerHTML = '<option value="">-- اختر المادة --</option>';
-
-            if (!grade) return;
-
-            let list = subjectsByTrack.basic;
-            if (grade === 'أول ثانوي') {
-                list = subjectsByTrack.firstSec;
-            } else if (grade === 'ثاني ثانوي' || grade === 'ثالث ثانوي') {
-                list = track === 'أدبي' ? subjectsByTrack.literary : subjectsByTrack.scientific;
-            }
-
+            const list = currentSchoolType === 'basic' ? basicSubjects : secondarySubjects;
+            subjectSelect.innerHTML = '<option value="">-- اختر المادة الدراسية --</option>';
             list.forEach(sub => {
                 subjectSelect.innerHTML += `<option value="${sub}">${sub}</option>`;
             });
         }
 
-        function calcAbsent() {
-            const total = parseInt(document.getElementById('totalStudents').value);
-            const present = parseInt(document.getElementById('presentStudents').value);
-            if (!isNaN(total) && !isNaN(present) && total >= present) {
-                document.getElementById('absentStudents').value = total - present;
+        function renderGradeRows() {
+            const area = document.getElementById('dynamicSheetArea');
+
+            if (currentSchoolType === 'basic') {
+                let rowsHtml = '';
+                basicGrades.forEach((grade, idx) => {
+                    rowsHtml += `
+                        <tr data-grade="${grade}" data-type="basic">
+                            <td class="stage-cell">${grade}</td>
+                            <td><input type="number" min="0" class="cell-input total-inp" oninput="calcRowAbsent(this)" placeholder="0"></td>
+                            <td><input type="number" min="0" class="cell-input absent-inp" placeholder="0"></td>
+                            <td><input type="number" min="0" class="cell-input present-inp" oninput="calcRowAbsent(this)" placeholder="0"></td>
+                            <td><input type="number" min="0" class="cell-input halls-inp" placeholder="0"></td>
+                            <td><input type="number" min="0" class="cell-input per-hall-inp" placeholder="0"></td>
+                            <td><input type="number" min="0" class="cell-input obs-inp" placeholder="0"></td>
+                            <td><input type="text" class="cell-input note-input" placeholder="ملاحظات..."></td>
+                        </tr>
+                    `;
+                });
+
+                area.innerHTML = `
+                    <div class="table-wrap">
+                        <table class="sheet-table">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2">المرحلة الدراسية</th>
+                                    <th colspan="6">الجانب الإحصائي (عدد الطلاب المتقدمين للاختبارات)</th>
+                                    <th rowspan="2">الملاحظات</th>
+                                </tr>
+                                <tr>
+                                    <th>الإجمالي</th>
+                                    <th>الغائبين</th>
+                                    <th>الحاضرين</th>
+                                    <th>عدد القاعات</th>
+                                    <th>عدد التلاميذ في كل قاعة</th>
+                                    <th>عدد الملاحظين في كل قاعة</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rowsHtml}</tbody>
+                        </table>
+                    </div>
+                `;
+            } else {
+                let rowsHtml = '';
+                secondaryGrades.forEach(grade => {
+                    rowsHtml += `
+                        <tr data-grade="${grade}" data-type="secondary">
+                            <td class="stage-cell">${grade}</td>
+                            <td><input type="number" min="0" class="cell-input total-sci" oninput="calcSecRowAbsent(this, 'sci')" placeholder="0"></td>
+                            <td><input type="number" min="0" class="cell-input total-lit" oninput="calcSecRowAbsent(this, 'lit')" placeholder="0"></td>
+                            <td><input type="number" min="0" class="cell-input absent-sci" placeholder="0"></td>
+                            <td><input type="number" min="0" class="cell-input absent-lit" placeholder="0"></td>
+                            <td><input type="number" min="0" class="cell-input present-sci" oninput="calcSecRowAbsent(this, 'sci')" placeholder="0"></td>
+                            <td><input type="number" min="0" class="cell-input present-lit" oninput="calcSecRowAbsent(this, 'lit')" placeholder="0"></td>
+                            <td><input type="number" min="0" class="cell-input halls-inp" placeholder="0"></td>
+                            <td><input type="number" min="0" class="cell-input per-hall-inp" placeholder="0"></td>
+                            <td><input type="number" min="0" class="cell-input obs-inp" placeholder="0"></td>
+                            <td><input type="text" class="cell-input note-input" placeholder="ملاحظات..."></td>
+                        </tr>
+                    `;
+                });
+
+                area.innerHTML = `
+                    <div class="table-wrap">
+                        <table class="sheet-table">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2">المرحلة الثانوية</th>
+                                    <th colspan="2">الإجمالي</th>
+                                    <th colspan="2">الغائبين</th>
+                                    <th colspan="2">الحاضرين</th>
+                                    <th rowspan="2">عدد القاعات</th>
+                                    <th rowspan="2">عدد التلاميذ في كل قاعة</th>
+                                    <th rowspan="2">عدد الملاحظين في كل قاعة</th>
+                                    <th rowspan="2">الملاحظات</th>
+                                </tr>
+                                <tr>
+                                    <th>علمي</th>
+                                    <th>أدبي</th>
+                                    <th>علمي</th>
+                                    <th>أدبي</th>
+                                    <th>علمي</th>
+                                    <th>أدبي</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rowsHtml}</tbody>
+                        </table>
+                    </div>
+                `;
             }
         }
 
-        function addAbsentName() {
-            const input = document.getElementById('absentNameInput');
-            const name = input.value.trim();
-            if (!name) return;
-
-            tempAbsentNames.push(name);
-            input.value = '';
-            renderAbsentList();
+        function calcRowAbsent(inp) {
+            const row = inp.closest('tr');
+            const total = parseInt(row.querySelector('.total-inp').value);
+            const present = parseInt(row.querySelector('.present-inp').value);
+            if (!isNaN(total) && !isNaN(present) && total >= present) {
+                row.querySelector('.absent-inp').value = total - present;
+            }
         }
 
-        function removeAbsentName(index) {
-            tempAbsentNames.splice(index, 1);
-            renderAbsentList();
+        function calcSecRowAbsent(inp, branch) {
+            const row = inp.closest('tr');
+            const total = parseInt(row.querySelector(`.total-${branch}`).value);
+            const present = parseInt(row.querySelector(`.present-${branch}`).value);
+            if (!isNaN(total) && !isNaN(present) && total >= present) {
+                row.querySelector(`.absent-${branch}`).value = total - present;
+            }
         }
 
-        function renderAbsentList() {
-            const ul = document.getElementById('absentListUI');
-            ul.innerHTML = '';
-            tempAbsentNames.forEach((name, idx) => {
-                ul.innerHTML += `
-                    <li>
-                        <span>${idx + 1}. ${name}</span>
-                        <button type="button" class="btn btn-danger" onclick="removeAbsentName(${idx})">حذف</button>
-                    </li>
-                `;
+        function populateAbsentStageDropdown() {
+            const sel = document.getElementById('absentStageSelect');
+            const stages = currentSchoolType === 'basic' ? basicGrades : secondaryGrades;
+            sel.innerHTML = '';
+            stages.forEach(st => {
+                sel.innerHTML += `<option value="${st}">${st}</option>`;
             });
         }
 
-        document.getElementById('examForm').addEventListener('submit', function (e) {
-            e.preventDefault();
+        function addAbsentStudent() {
+            const stage = document.getElementById('absentStageSelect').value;
+            const nameInput = document.getElementById('absentStudentName');
+            const name = nameInput.value.trim();
+            if (!name) return;
 
-            const record = {
+            if (!absentStudentsByStage[stage]) absentStudentsByStage[stage] = [];
+            absentStudentsByStage[stage].push(name);
+            nameInput.value = '';
+            renderAbsentTags();
+        }
+
+        function removeAbsentStudent(stage, idx) {
+            absentStudentsByStage[stage].splice(idx, 1);
+            renderAbsentTags();
+        }
+
+        function renderAbsentTags() {
+            const container = document.getElementById('absentTagsContainer');
+            container.innerHTML = '';
+            Object.keys(absentStudentsByStage).forEach(stage => {
+                (absentStudentsByStage[stage] || []).forEach((name, idx) => {
+                    container.innerHTML += `
+                        <div class="absent-tag">
+                            <span>[${stage}] ${name}</span>
+                            <button type="button" onclick="removeAbsentStudent('${stage}', ${idx})">✕</button>
+                        </div>
+                    `;
+                });
+            });
+        }
+
+        function collectCurrentReportData() {
+            const rows = [];
+            document.querySelectorAll('#dynamicSheetArea tbody tr').forEach(tr => {
+                if (tr.dataset.type === 'basic') {
+                    rows.push({
+                        grade: tr.dataset.grade,
+                        type: 'basic',
+                        total: tr.querySelector('.total-inp').value || '',
+                        absent: tr.querySelector('.absent-inp').value || '',
+                        present: tr.querySelector('.present-inp').value || '',
+                        halls: tr.querySelector('.halls-inp').value || '',
+                        perHall: tr.querySelector('.per-hall-inp').value || '',
+                        observers: tr.querySelector('.obs-inp').value || '',
+                        notes: tr.querySelector('.note-input').value.trim()
+                    });
+                } else {
+                    rows.push({
+                        grade: tr.dataset.grade,
+                        type: 'secondary',
+                        totalSci: tr.querySelector('.total-sci').value || '',
+                        totalLit: tr.querySelector('.total-lit').value || '',
+                        absentSci: tr.querySelector('.absent-sci').value || '',
+                        absentLit: tr.querySelector('.absent-lit').value || '',
+                        presentSci: tr.querySelector('.present-sci').value || '',
+                        presentLit: tr.querySelector('.present-lit').value || '',
+                        halls: tr.querySelector('.halls-inp').value || '',
+                        perHall: tr.querySelector('.per-hall-inp').value || '',
+                        observers: tr.querySelector('.obs-inp').value || '',
+                        notes: tr.querySelector('.note-input').value.trim()
+                    });
+                }
+            });
+
+            return {
                 id: Date.now(),
-                district: document.getElementById('districtInput').value.trim(),
+                schoolType: currentSchoolType,
+                schoolTypeLabel: currentSchoolType === 'basic' ? 'تعليم أساسي' : 'ثانوية',
+                district: document.getElementById('districtInput').value.trim() || 'صيرة',
                 school: document.getElementById('schoolSelect').value,
-                grade: document.getElementById('gradeSelect').value,
-                track: document.getElementById('trackSelect').value,
                 subject: document.getElementById('subjectSelect').value,
                 date: document.getElementById('examDate').value,
                 periodsCount: document.getElementById('periodsCount').value.trim(),
                 periodOne: document.getElementById('periodOne').value.trim(),
                 periodTwo: document.getElementById('periodTwo').value.trim(),
                 periodThree: document.getElementById('periodThree').value.trim(),
-                total: Number(document.getElementById('totalStudents').value || 0),
-                present: Number(document.getElementById('presentStudents').value || 0),
-                absent: Number(document.getElementById('absentStudents').value || 0),
-                hallsCount: Number(document.getElementById('hallsCount').value || 0),
-                studentsPerHall: Number(document.getElementById('studentsPerHall').value || 0),
-                observersPerHall: Number(document.getElementById('observersPerHall').value || 0),
-                absentNames: [...tempAbsentNames],
-                notes: document.getElementById('notes').value.trim()
+                rows: rows,
+                absentStudents: JSON.parse(JSON.stringify(absentStudentsByStage))
             };
+        }
 
-            allRecords.push(record);
-            localStorage.setItem('sira_exams_v2_db', JSON.stringify(allRecords));
+        function saveCurrentReport() {
+            const report = collectCurrentReportData();
+            savedReports.push(report);
+            localStorage.setItem('sira_reports_v3', JSON.stringify(savedReports));
 
-            tempAbsentNames = [];
-            renderAbsentList();
-            document.getElementById('totalStudents').value = '';
-            document.getElementById('presentStudents').value = '';
-            document.getElementById('absentStudents').value = '';
-            document.getElementById('notes').value = '';
+            absentStudentsByStage = {};
+            renderAbsentTags();
+            renderGradeRows();
+            showMessage('✅ تم الحفظ بنجاح في المتصفح!', 'success');
+        }
 
-            showMessage('✅ تم حفظ البيانات في المتصفح بنجاح!', 'success');
-        });
+        function buildWordHtml(report) {
+            let tableHead = '';
+            let tableBody = '';
+
+            if (report.schoolType === 'basic') {
+                tableHead = `
+                    <tr>
+                        <th rowspan="2">المرحلة</th>
+                        <th colspan="6">الجانب الإحصائي (عدد الطلاب المتقدمين للاختبارات)</th>
+                        <th rowspan="2">الملاحظات</th>
+                    </tr>
+                    <tr>
+                        <th>الإجمالي</th>
+                        <th>الغائبين</th>
+                        <th>الحاضرين</th>
+                        <th>عدد القاعات</th>
+                        <th>عدد التلاميذ في كل قاعة</th>
+                        <th>عدد الملاحظين في كل قاعة</th>
+                    </tr>
+                `;
+
+                tableBody = report.rows.map(r => `
+                    <tr>
+                        <td><b>${r.grade}</b></td>
+                        <td>${r.total}</td>
+                        <td>${r.absent}</td>
+                        <td>${r.present}</td>
+                        <td>${r.halls}</td>
+                        <td>${r.perHall}</td>
+                        <td>${r.observers}</td>
+                        <td>${r.notes}</td>
+                    </tr>
+                `).join('');
+            } else {
+                tableHead = `
+                    <tr>
+                        <th rowspan="2">المرحلة</th>
+                        <th colspan="2">الإجمالي</th>
+                        <th colspan="2">الغائبين</th>
+                        <th colspan="2">الحاضرين</th>
+                        <th rowspan="2">عدد القاعات</th>
+                        <th rowspan="2">عدد التلاميذ في كل قاعة</th>
+                        <th rowspan="2">عدد الملاحظين في كل قاعة</th>
+                        <th rowspan="2">الملاحظات</th>
+                    </tr>
+                    <tr>
+                        <th>علمي</th>
+                        <th>أدبي</th>
+                        <th>علمي</th>
+                        <th>أدبي</th>
+                        <th>علمي</th>
+                        <th>أدبي</th>
+                    </tr>
+                `;
+
+                tableBody = report.rows.map(r => `
+                    <tr>
+                        <td><b>${r.grade}</b></td>
+                        <td>${r.totalSci}</td>
+                        <td>${r.totalLit}</td>
+                        <td>${r.absentSci}</td>
+                        <td>${r.absentLit}</td>
+                        <td>${r.presentSci}</td>
+                        <td>${r.presentLit}</td>
+                        <td>${r.halls}</td>
+                        <td>${r.perHall}</td>
+                        <td>${r.observers}</td>
+                        <td>${r.notes}</td>
+                    </tr>
+                `).join('');
+            }
+
+            let absentListHtml = '';
+            const stagesKeys = Object.keys(report.absentStudents || {});
+            if (stagesKeys.length > 0) {
+                const items = [];
+                stagesKeys.forEach(st => {
+                    if (report.absentStudents[st] && report.absentStudents[st].length > 0) {
+                        items.push(`<p><b>${st}:</b> ${report.absentStudents[st].join('، ')}</p>`);
+                    }
+                });
+                if (items.length > 0) {
+                    absentListHtml = `<div style="margin-top:12px;"><b>أسماء الطلاب الغائبين:</b>${items.join('')}</div>`;
+                }
+            }
+
+            return `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office'
+                      xmlns:w='urn:schemas-microsoft-com:office:word'
+                      xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset="utf-8">
+                    <title>تقرير سير الاختبارات</title>
+                    <style>
+                        body { font-family: 'Cairo', 'Arial', sans-serif; direction: rtl; text-align: right; }
+                        .header-title { text-align: center; font-weight: bold; font-size: 16pt; margin-bottom: 8px; }
+                        .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 11pt; }
+                        .meta-table td { padding: 4px 6px; }
+                        .data-table { width: 100%; border-collapse: collapse; font-size: 10pt; text-align: center; }
+                        .data-table th, .data-table td { border: 1px solid #000; padding: 6px; }
+                        .data-table th { background-color: #f0f0f0; }
+                    </style>
+                </head>
+                <body>
+                    <div class="header-title">
+                        تقرير سير اختبارات الفصل الدراسي الأول لمدارس التعليم الأساسي والثانوي في محافظة عدن للعام الدراسي 2026-2027م
+                    </div>
+                    <table class="meta-table">
+                        <tr>
+                            <td><b>المديرية:</b> ${report.district}</td>
+                            <td><b>المدرسة:</b> ${report.school}</td>
+                            <td><b>المادة:</b> ${report.subject || '................'}</td>
+                            <td><b>التاريخ:</b> ${report.date}</td>
+                        </tr>
+                        <tr>
+                            <td><b>عدد فترات الاختبار:</b> ${report.periodsCount || 'فترة واحدة'}</td>
+                            <td><b>الفترة الأولى:</b> ${report.periodOne || 'من .... إلى ....'}</td>
+                            <td><b>الفترة الثانية:</b> ${report.periodTwo || 'من .... إلى ....'}</td>
+                            <td><b>الفترة الثالثة:</b> ${report.periodThree || 'من .... إلى ....'}</td>
+                        </tr>
+                    </table>
+                    <table class="data-table">
+                        <thead>${tableHead}</thead>
+                        <tbody>${tableBody}</tbody>
+                    </table>
+                    ${absentListHtml}
+                </body>
+                </html>
+            `;
+        }
+
+        function downloadWordReport(source) {
+            let reportToDownload = null;
+
+            if (source === 'current') {
+                reportToDownload = collectCurrentReportData();
+            } else {
+                const selectedSchool = document.getElementById('adminSchoolFilter').value;
+                const matches = selectedSchool === 'ALL'
+                    ? savedReports
+                    : savedReports.filter(r => r.school === selectedSchool);
+
+                if (matches.length === 0) {
+                    showMessage('⚠️ لا توجد تقارير محفوظة لهذه المدرسة لتحميلها في وورد!', 'error');
+                    return;
+                }
+                reportToDownload = matches[matches.length - 1];
+            }
+
+            const htmlContent = buildWordHtml(reportToDownload);
+            const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const safeSchool = (reportToDownload.school || 'تقرير').replace(/\s+/g, '_');
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `تقرير_${safeSchool}.doc`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showMessage('✅ تم تحميل ملف الوورد بنفس تخطيط التقرير!', 'success');
+        }
 
         function switchTab(tab) {
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -653,8 +966,8 @@
                 document.getElementById('entrySection').classList.add('hidden');
                 if (isAdminLoggedIn) {
                     document.getElementById('adminDashboardSection').classList.remove('hidden');
-                    updateSaveButtonLabel();
-                    renderAdminTable();
+                    updateJsonBtnLabel();
+                    renderAdminReports();
                 } else {
                     document.getElementById('adminLoginSection').classList.remove('hidden');
                 }
@@ -668,8 +981,8 @@
                 document.getElementById('adminPassword').value = '';
                 document.getElementById('adminLoginSection').classList.add('hidden');
                 document.getElementById('adminDashboardSection').classList.remove('hidden');
-                updateSaveButtonLabel();
-                renderAdminTable();
+                updateJsonBtnLabel();
+                renderAdminReports();
             } else {
                 showMessage('❌ كلمة السر غير صحيحة!', 'error');
             }
@@ -680,78 +993,77 @@
             switchTab('entry');
         }
 
-        function updateSaveButtonLabel() {
+        function updateJsonBtnLabel() {
             const selected = document.getElementById('adminSchoolFilter').value;
-            const btn = document.getElementById('saveSchoolBtn');
+            const btn = document.getElementById('adminSaveJsonBtn');
             btn.textContent = selected === 'ALL'
                 ? '💾 حفظ جميع المدارس (JSON)'
                 : `💾 حفظ: ${selected} (JSON)`;
         }
 
-        function renderAdminTable() {
-            updateSaveButtonLabel();
+        function renderAdminReports() {
+            updateJsonBtnLabel();
             const filterSchool = document.getElementById('adminSchoolFilter').value;
-            const tbody = document.getElementById('adminTableBody');
-            tbody.innerHTML = '';
+            const container = document.getElementById('adminReportsList');
 
             const filtered = filterSchool === 'ALL'
-                ? allRecords
-                : allRecords.filter(r => r.school === filterSchool);
+                ? savedReports
+                : savedReports.filter(r => r.school === filterSchool);
 
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="14" style="padding:20px; color:#64748b;">لا توجد بيانات مدخلة مطابقة للاختيار الحالي.</td></tr>`;
+                container.innerHTML = `<p style="text-align:center; color:#64748b; padding:20px;">لا توجد بيانات محفوظة لهذه المدرسة حتى الآن.</p>`;
                 return;
             }
 
-            filtered.forEach(r => {
-                const absentText = r.absentNames && r.absentNames.length > 0
-                    ? r.absentNames.join('، ')
-                    : 'لا يوجد';
+            container.innerHTML = filtered.map(r => {
+                const rowsSummary = r.rows
+                    .filter(row => row.total || row.present || row.totalSci || row.totalLit || row.absent || row.absentSci || row.absentLit || row.notes)
+                    .map(row => {
+                        if (row.type === 'basic') {
+                            return `<li><b>${row.grade}:</b> إجمالي (${row.total || 0}) | حضور (${row.present || 0}) | غياب (${row.absent || 0}) | قاعات (${row.halls || 0}) | ملاحظات: ${row.notes || '-'}</li>`;
+                        } else {
+                            return `<li><b>${row.grade}:</b> إجمالي علمي (${row.totalSci || 0}) أدبي (${row.totalLit || 0}) | حضور علمي (${row.presentSci || 0}) أدبي (${row.presentLit || 0}) | غياب علمي (${row.absentSci || 0}) أدبي (${row.absentLit || 0}) | ملاحظات: ${row.notes || '-'}</li>`;
+                        }
+                    }).join('');
 
-                tbody.innerHTML += `
-                    <tr>
-                        <td>${r.date}</td>
-                        <td><strong>${r.school}</strong></td>
-                        <td>${r.grade}</td>
-                        <td>${r.track}</td>
-                        <td>${r.subject}</td>
-                        <td>${r.total}</td>
-                        <td>${r.present}</td>
-                        <td><strong>${r.absent}</strong></td>
-                        <td>${r.hallsCount || '-'}</td>
-                        <td>${r.studentsPerHall || '-'}</td>
-                        <td>${r.observersPerHall || '-'}</td>
-                        <td class="badge-absent">${absentText}</td>
-                        <td>${r.notes || '-'}</td>
-                        <td><button class="btn btn-danger" onclick="deleteRecord(${r.id})">حذف</button></td>
-                    </tr>
+                return `
+                    <div style="border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; background: #f8fafc;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                            <div>
+                                <b>🏫 ${r.school}</b> — <span style="color:var(--primary); font-weight:700;">${r.schoolTypeLabel}</span> — المادة: <b>${r.subject || '-'}</b> — التاريخ: <b>${r.date}</b>
+                            </div>
+                            <button type="button" class="btn btn-danger" onclick="deleteReport(${r.id})">حذف</button>
+                        </div>
+                        <ul style="margin: 8px 0 0; padding-right: 18px; font-size: 0.9rem;">
+                            ${rowsSummary || '<li>تم حفظ النموذج بدون أرقام مدخلة</li>'}
+                        </ul>
+                    </div>
                 `;
-            });
+            }).join('');
         }
 
-        function deleteRecord(id) {
-            if (!confirm('هل تريد حذف هذا السجل؟')) return;
-            allRecords = allRecords.filter(r => r.id !== id);
-            localStorage.setItem('sira_exams_v2_db', JSON.stringify(allRecords));
-            renderAdminTable();
+        function deleteReport(id) {
+            if (!confirm('هل تريد حذف هذا التقرير؟')) return;
+            savedReports = savedReports.filter(r => r.id !== id);
+            localStorage.setItem('sira_reports_v3', JSON.stringify(savedReports));
+            renderAdminReports();
         }
 
         function exportSchoolJSON() {
             const filterSchool = document.getElementById('adminSchoolFilter').value;
             const dataToExport = filterSchool === 'ALL'
-                ? allRecords
-                : allRecords.filter(r => r.school === filterSchool);
+                ? savedReports
+                : savedReports.filter(r => r.school === filterSchool);
 
             if (dataToExport.length === 0) {
                 showMessage('⚠️ لا توجد بيانات لتصديرها!', 'error');
                 return;
             }
 
-            const safeName = filterSchool === 'ALL'
-                ? 'all_schools'
-                : filterSchool.replace(/\s+/g, '_');
+            const fileName = filterSchool === 'ALL'
+                ? 'all_schools.json'
+                : `${filterSchool.replace(/\s+/g, '_')}.json`;
 
-            const fileName = `${safeName}.json`;
             const blob = new Blob([JSON.stringify(dataToExport, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -759,8 +1071,7 @@
             a.download = fileName;
             a.click();
             URL.revokeObjectURL(url);
-
-            showMessage(`✅ تم حفظ ملف JSON للمستودع: ${fileName}`, 'success');
+            showMessage(`✅ تم حفظ ملف JSON: ${fileName}`, 'success');
         }
 
         function showMessage(msg, type) {
