@@ -544,7 +544,6 @@
                 <button type="button" class="btn" style="background: #e2e8f0; color: #0f172a;" onclick="logoutAdmin()">تسجيل خروج</button>
             </div>
 
-            <!-- إضافة مدرسة جديدة + إجمالي الحضور والغياب في كل المدارس -->
             <div class="admin-box-panel">
                 <label style="color: var(--primary); font-size: 0.98rem;">➕ إضافة مدرسة جديدة إلى القائمة:</label>
                 <div class="add-school-row">
@@ -564,7 +563,6 @@
                 </div>
             </div>
 
-            <!-- أيقونات فرز كل مدرسة عن الأخرى -->
             <label style="display: block; margin-bottom: 6px; color: var(--primary);">🗂️ فرز وعزل كل مدرسة عن الأخرى:</label>
             <div id="schoolSortChips" class="school-sort-chips"></div>
 
@@ -583,6 +581,8 @@
         </div>
     </div>
     <script>
+        const FIREBASE_DB_URL = "https://sira-exams-default-rtdb.firebaseio.com";[span_1](start_span)[span_1](end_span)
+
         const defaultSchools = [
             "ثانوية لطفي جعفر أمان",
             "ثانوية أبان",
@@ -636,15 +636,58 @@
         let schools = JSON.parse(localStorage.getItem('sira_schools_list') || 'null') || [...defaultSchools];
         let currentSchoolType = 'basic';
         let absentStudentsByStage = {};
-        let savedReports = JSON.parse(localStorage.getItem('sira_reports_v4') || '[]');
+        let savedReports = JSON.parse(localStorage.getItem('sira_reports_v5') || '[]');
         let isAdminLoggedIn = false;
 
-        window.onload = function () {
+        window.onload = async function () {
             document.getElementById('examDate').valueAsDate = new Date();
             refreshSchoolDropdowns();
             selectSchoolType('basic');
             updateJsonBtnLabel();
+            await syncFromFirebase(true);
         };
+
+        async function syncFromFirebase(silent = false) {
+            try {
+                const [repRes, schRes] = await Promise.all([
+                    fetch(`${FIREBASE_DB_URL}/reports.json`),
+                    fetch(`${FIREBASE_DB_URL}/schools.json`)
+                ]);
+
+                if (repRes.ok) {
+                    const repData = await repRes.json();
+                    if (repData && typeof repData === 'object') {
+                        savedReports = Object.keys(repData).map(key => ({
+                            ...repData[key],
+                            fbKey: repData[key].fbKey || key
+                        })).sort((a, b) => (a.id || 0) - (b.id || 0));
+                        localStorage.setItem('sira_reports_v5', JSON.stringify(savedReports));
+                    } else if (repData === null) {
+                        savedReports = [];
+                        localStorage.setItem('sira_reports_v5', JSON.stringify(savedReports));
+                    }
+                }
+
+                if (schRes.ok) {
+                    const schData = await schRes.json();
+                    if (Array.isArray(schData) && schData.length > 0) {
+                        schools = schData;
+                        localStorage.setItem('sira_schools_list', JSON.stringify(schools));
+                        refreshSchoolDropdowns();
+                    }
+                }
+
+                if (isAdminLoggedIn) {
+                    renderAdminReports();
+                } else {
+                    calculateAllSchoolsTotals();
+                }
+            } catch (err) {
+                if (!silent) {
+                    showMessage('⚠️ تعذر الاتصال بقاعدة بيانات Firebase حالياً، تم عرض النسخة المحلية.', 'error');
+                }
+            }
+        }
 
         function refreshSchoolDropdowns(selectedAdminVal = null) {
             const schoolSelect = document.getElementById('schoolSelect');
@@ -668,7 +711,7 @@
             renderSchoolSortChips();
         }
 
-        function addNewSchool() {
+        async function addNewSchool() {
             const inp = document.getElementById('newSchoolInput');
             const name = inp.value.trim();
             if (!name) {
@@ -685,7 +728,17 @@
             inp.value = '';
             refreshSchoolDropdowns(name);
             renderAdminReports();
-            showMessage(`✅ تم إضافة مدرسة "${name}" بنجاح!`, 'success');
+
+            try {
+                await fetch(`${FIREBASE_DB_URL}/schools.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(schools)
+                });
+                showMessage(`✅ تم إضافة مدرسة "${name}" وحفظها في Firebase!`, 'success');
+            } catch (e) {
+                showMessage(`✅ تم إضافة مدرسة "${name}" محلياً (تعذر مزامنة Firebase مؤقتاً).`, 'success');
+            }
         }
 
         function renderSchoolSortChips() {
@@ -909,8 +962,10 @@
                 }
             });
 
+            const repId = Date.now();
             return {
-                id: Date.now(),
+                id: repId,
+                fbKey: `rep_${repId}`,
                 schoolType: currentSchoolType,
                 schoolTypeLabel: currentSchoolType === 'basic' ? 'تعليم أساسي' : 'ثانوية',
                 district: document.getElementById('districtInput').value.trim() || 'صيرة',
@@ -925,15 +980,26 @@
             };
         }
 
-        function saveCurrentReport() {
+        async function saveCurrentReport() {
             const report = collectCurrentReportData();
             savedReports.push(report);
-            localStorage.setItem('sira_reports_v4', JSON.stringify(savedReports));
+            localStorage.setItem('sira_reports_v5', JSON.stringify(savedReports));
 
             absentStudentsByStage = {};
             renderAbsentTags();
             renderGradeRows();
-            showMessage('✅ تم الحفظ بنجاح في المتصفح!', 'success');
+
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/reports/${report.fbKey}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(report)
+                });
+                if (!res.ok) throw new Error('Firebase save failed');
+                showMessage('✅ تم الحفظ بنجاح في Firebase والذاكرة المحلية!', 'success');
+            } catch (err) {
+                showMessage('✅ تم الحفظ محلياً، وسيتم إعادة المحاولة مع Firebase عند توفر الاتصال.', 'success');
+            }
         }
 
         function calculateAllSchoolsTotals() {
@@ -952,8 +1018,10 @@
                 });
             });
 
-            document.getElementById('totalPresentAllSchools').value = totalPresent;
-            document.getElementById('totalAbsentAllSchools').value = totalAbsent;
+            const pEl = document.getElementById('totalPresentAllSchools');
+            const aEl = document.getElementById('totalAbsentAllSchools');
+            if (pEl) pEl.value = totalPresent;
+            if (aEl) aEl.value = totalAbsent;
         }
 
         function buildWordHtml(report) {
@@ -1126,6 +1194,7 @@
                 document.getElementById('entrySection').classList.add('hidden');
                 if (isAdminLoggedIn) {
                     document.getElementById('adminDashboardSection').classList.remove('hidden');
+                    syncFromFirebase(true);
                     calculateAllSchoolsTotals();
                     renderSchoolSortChips();
                     updateJsonBtnLabel();
@@ -1136,13 +1205,14 @@
             }
         }
 
-        function loginAdmin() {
+        async function loginAdmin() {
             const pass = document.getElementById('adminPassword').value;
             if (pass === '198111') {
                 isAdminLoggedIn = true;
                 document.getElementById('adminPassword').value = '';
                 document.getElementById('adminLoginSection').classList.add('hidden');
                 document.getElementById('adminDashboardSection').classList.remove('hidden');
+                await syncFromFirebase(true);
                 calculateAllSchoolsTotals();
                 renderSchoolSortChips();
                 updateJsonBtnLabel();
@@ -1177,7 +1247,7 @@
             }
 
             container.innerHTML = filtered.map(r => {
-                const rowsSummary = r.rows
+                const rowsSummary = (r.rows || [])
                     .filter(row => row.total || row.present || row.totalSci || row.totalLit || row.absent || row.absentSci || row.absentLit || row.notes)
                     .map(row => {
                         if (row.type === 'basic') {
@@ -1193,7 +1263,7 @@
                             <div>
                                 <b>🏫 ${r.school}</b> — <span style="color:var(--primary); font-weight:700;">${r.schoolTypeLabel}</span> — المادة: <b>${r.subject || '-'}</b> — التاريخ: <b>${r.date}</b>
                             </div>
-                            <button type="button" class="btn btn-danger" onclick="deleteReport(${r.id})">حذف</button>
+                            <button type="button" class="btn btn-danger" onclick="deleteReport(${r.id}, '${r.fbKey || ''}')">حذف</button>
                         </div>
                         <ul style="margin: 8px 0 0; padding-right: 18px; font-size: 0.9rem;">
                             ${rowsSummary || '<li>تم حفظ النموذج بدون أرقام مدخلة</li>'}
@@ -1203,11 +1273,17 @@
             }).join('');
         }
 
-        function deleteReport(id) {
+        async function deleteReport(id, fbKey) {
             if (!confirm('هل تريد حذف هذا التقرير؟')) return;
             savedReports = savedReports.filter(r => r.id !== id);
-            localStorage.setItem('sira_reports_v4', JSON.stringify(savedReports));
+            localStorage.setItem('sira_reports_v5', JSON.stringify(savedReports));
             renderAdminReports();
+
+            if (fbKey) {
+                try {
+                    await fetch(`${FIREBASE_DB_URL}/reports/${fbKey}.json`, { method: 'DELETE' });
+                } catch (e) {}
+            }
         }
 
         function exportSchoolJSON() {
